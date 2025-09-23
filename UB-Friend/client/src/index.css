@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ── universal dark-mode defaults ───────────────────────────── */
+@layer base {
+  /* page background + text */
+  html            { @apply bg-gray-100 text-gray-900; }
+  html.dark       { @apply bg-gray-900 text-gray-100; }
+
+  /* generic surface — any plain <div>, <section>, etc. */
+  body > div, main, section, article {
+    @apply bg-white dark:bg-gray-800;
+  }
+
+  /* shared border + focus ring for form controls */
+  input, textarea, select, button {
+    @apply border border-gray-300 dark:border-gray-600
+           focus:outline-none focus:ring-2 focus:ring-blue-500;
+  }
+}
+
+/* ── reusable component shortcuts  (optional) ───────────────── */
+@layer components {
+  /* cards / panels */
+  .card  { @apply bg-white dark:bg-gray-800 rounded shadow p-4; }
+
+  /* primary button */
+  .btn   { @apply px-4 py-2 rounded font-medium
+                   text-white bg-blue-600 hover:bg-blue-700;
+           }
+  .dark .btn { @apply bg-blue-500 hover:bg-blue-600; }
+
+  /* secondary / subtle button */
+  .btn-ghost { @apply px-3 py-1 rounded text-blue-600 hover:bg-blue-50; }
+  .dark .btn-ghost { @apply text-blue-400 hover:bg-white/10; }
+}
